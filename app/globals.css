@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #000;
+  --bg-secondary: #0a0a0a;
+  --bg-tertiary: #111;
+  --border: #222;
+  --border-light: #333;
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1a1;
+  --text-tertiary: #666;
+  
+  /* Accent colors */
+  --accent: #3b82f6;        /* Blue - primary accent */
+  --accent-dim: #2563eb;
+  --success: #10b981;       /* Green - valid/success */
+  --warning: #f59e0b;       /* Amber - warnings */
+  --error: #ef4444;         /* Red - errors */
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+/* Subtle top gradient with blue tint */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 500px;
+  background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(59, 130, 246, 0.08), transparent);
+  pointer-events: none;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-light); }
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.fade-in { animation: fadeIn 0.2s ease-out; }
